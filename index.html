@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year, Navya — 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cosmic Night Sky & Particle Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="horizon-glow" aria-hidden="true"></div>
+
+  <!-- Top-right Controls (Audio toggle + subtle personalize button) -->
+  <div class="top-controls">
+    <button id="personalize-icon-btn" class="icon-btn icon-btn-subtle" type="button" title="Personalize card" aria-label="Personalize card" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+      </svg>
+    </button>
+    <button id="audio-btn" class="icon-btn" type="button" title="Toggle music & sound" aria-label="Toggle music & sound" aria-pressed="false">
+      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Stage -->
+  <main id="stage" class="stage">
+    <!-- SCENE 1: HERO -->
+    <section id="scene-hero" class="scene scene-hero active" aria-label="New Year Greeting">
+      <div class="from-eyebrow" id="hero-from">FROM RAHUL</div>
+
+      <div class="hero-center">
+        <h1 class="hero-title">
+          <span class="hero-line-1" id="hero-line-1">Yoo! Happy New Yearr!</span>
+          <span class="hero-name gold-italic" id="hero-name">Navya</span>
+        </h1>
+        <div class="cta-wrap" id="hero-cta-wrap">
+          <button class="gold-cta" id="btn-to-lantern" type="button">
+            <span>See how I'm wishing you</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: HEART LANTERN RELEASE -->
+    <section id="scene-lantern" class="scene scene-lantern" aria-label="Sending a Lantern">
+      <p class="lantern-top-label" id="lantern-label">I wrote you something</p>
+
+      <div class="hero-lantern-wrap" id="hero-lantern-wrap">
+        <div class="lantern-ambient-halo"></div>
+        <!-- Detailed SVG Sky Lantern with Heart -->
+        <svg class="heart-lantern-svg" viewBox="0 0 180 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lanternBodyGrad" x1="90" y1="15" x2="90" y2="195" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f28b30" />
+              <stop offset="38%" stop-color="#f9b445" />
+              <stop offset="78%" stop-color="#ffe17d" />
+              <stop offset="100%" stop-color="#fff4b8" />
+            </linearGradient>
+            <radialGradient id="lanternInnerFlame" cx="50%" cy="84%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="35%" stop-color="#ffe27a" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#ff8c24" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="lanternRimGrad" x1="36" y1="188" x2="144" y2="188" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#b84c14" />
+              <stop offset="50%" stop-color="#ffd369" />
+              <stop offset="100%" stop-color="#b84c14" />
+            </linearGradient>
+          </defs>
+          <!-- Outer soft glow -->
+          <path d="M40 38 C40 16, 140 16, 140 38 L152 170 C152 186, 128 198, 90 198 C52 198, 28 186, 28 170 Z" fill="url(#lanternBodyGrad)" />
+          <!-- Inner flame radiance -->
+          <path d="M40 38 C40 16, 140 16, 140 38 L152 170 C152 186, 128 198, 90 198 C52 198, 28 186, 28 170 Z" fill="url(#lanternInnerFlame)" />
+          <!-- Subtle vertical paper ribs -->
+          <path d="M62 24 C56 80, 52 135, 55 190" stroke="#e0741c" stroke-opacity="0.22" stroke-width="1.5" />
+          <path d="M90 21 C90 80, 90 135, 90 195" stroke="#e0741c" stroke-opacity="0.16" stroke-width="1.5" />
+          <path d="M118 24 C124 80, 128 135, 125 190" stroke="#e0741c" stroke-opacity="0.22" stroke-width="1.5" />
+          <!-- Subtle gold sparkles on paper -->
+          <circle cx="56" cy="112" r="1.8" fill="#fff7d1" opacity="0.7" />
+          <circle cx="128" cy="84" r="2.2" fill="#fff7d1" opacity="0.6" />
+          <circle cx="115" cy="136" r="1.6" fill="#fff7d1" opacity="0.65" />
+          <!-- Coral Heart Emblem -->
+          <path
+            d="M90 107 C90 107, 66 91, 66 74 C66 64, 74 58, 82 60 C86 61, 89 64, 90 67 C91 64, 94 61, 98 60 C106 58, 114 64, 114 74 C114 91, 90 107, 90 107 Z"
+            fill="#d9462f"
+            opacity="0.92"
+          />
+          <!-- Bottom Ring & Flame -->
+          <ellipse cx="90" cy="186" rx="54" ry="11" fill="#7c2d08" stroke="url(#lanternRimGrad)" stroke-width="2.5" />
+          <ellipse cx="90" cy="186" rx="34" ry="6" fill="#ffb84d" opacity="0.65" />
+          <path d="M90 173 C95 180, 96 187, 90 189 C84 187, 85 180, 90 173 Z" fill="#fffbe6" />
+        </svg>
+      </div>
+
+      <p class="lantern-bottom-hint" id="lantern-hint">Watch where it goes <span class="sparkle-glyph">✨</span></p>
+    </section>
+
+    <!-- SCENE 3: A NOTE FOR YOU -->
+    <section id="scene-note" class="scene scene-note" aria-label="Personal Note">
+      <div class="note-card">
+        <h2 class="note-heading">A note for you</h2>
+        <div class="note-body" id="note-body"></div>
+        <div class="note-footer" id="note-footer">
+          <p class="note-ps" id="note-ps">P.S. I sent three more wishes up with it, just for you.</p>
+          <p class="note-sign gold-italic" id="note-sign">— Rahul</p>
+        </div>
+        <div class="cta-wrap note-cta-wrap" id="note-cta-wrap">
+          <button class="gold-cta" id="btn-to-wishes" type="button">
+            <span>Read my wishes</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: THREE FIREWORK WISHES -->
+    <section id="scene-wishes" class="scene scene-wishes" aria-label="Three New Year Wishes">
+      <div class="wish-sky-text-wrap">
+        <p class="wish-sky-text" id="wish-sky-text"></p>
+      </div>
+
+      <div class="rockets-stage" id="rockets-stage">
+        <!-- Rocket 1 (Left) -->
+        <div class="rocket-item rocket-left" id="rocket-1">
+          <svg viewBox="0 0 60 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 8 L46 42 L14 42 Z" fill="#e8b84b" />
+            <rect x="17" y="42" width="26" height="62" rx="4" fill="#6b3fa0" stroke="#e8b84b" stroke-width="1.5" />
+            <path d="M17 58 L43 58 M17 88 L43 88" stroke="#f6c85f" stroke-width="3" />
+            <circle cx="30" cy="73" r="4.5" fill="#ffd97d" />
+            <rect x="28.5" y="104" width="3" height="36" rx="1.5" fill="#d9a441" />
+            <path class="rocket-flame" d="M30 105 C35 114, 34 123, 30 127 C26 123, 25 114, 30 105 Z" fill="#ffd25a" />
+          </svg>
+        </div>
+
+        <!-- Rocket 2 (Center) -->
+        <div class="rocket-item rocket-center" id="rocket-2">
+          <svg viewBox="0 0 60 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 6 L47 42 L13 42 Z" fill="#d63d58" />
+            <path d="M30 6 L39 42 L21 42 Z" fill="#ef5b75" opacity="0.55" />
+            <rect x="16" y="42" width="28" height="66" rx="4" fill="#b92b47" stroke="#f6c85f" stroke-width="1.5" />
+            <rect x="16" y="52" width="28" height="8" fill="#f6c85f" />
+            <rect x="16" y="88" width="28" height="8" fill="#f6c85f" />
+            <rect x="28.5" y="108" width="3" height="38" rx="1.5" fill="#d9a441" />
+            <path class="rocket-flame" d="M30 109 C36 118, 35 128, 30 132 C25 128, 24 118, 30 109 Z" fill="#ffd25a" />
+          </svg>
+        </div>
+
+        <!-- Rocket 3 (Right) -->
+        <div class="rocket-item rocket-right" id="rocket-3">
+          <svg viewBox="0 0 60 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 8 L46 42 L14 42 Z" fill="#f5c249" />
+            <rect x="17" y="42" width="26" height="62" rx="4" fill="#5b2e91" stroke="#f5c249" stroke-width="1.5" />
+            <path d="M17 56 L43 44 M17 74 L43 62 M17 92 L43 80" stroke="#f5c249" stroke-width="4" />
+            <rect x="28.5" y="104" width="3" height="36" rx="1.5" fill="#d9a441" />
+            <path class="rocket-flame" d="M30 105 C35 114, 34 123, 30 127 C26 123, 25 114, 30 105 Z" fill="#ffd25a" />
+          </svg>
+        </div>
+
+        <!-- Golden Ribbon Bow at Bottom -->
+        <svg class="rockets-bow" id="rockets-bow" viewBox="0 0 90 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M45 25 C28 10, 12 14, 15 26 C18 36, 33 32, 45 25 Z" fill="#f5c042" stroke="#d4931d" stroke-width="1.5" />
+          <path d="M45 25 C62 10, 78 14, 75 26 C72 36, 57 32, 45 25 Z" fill="#f5c042" stroke="#d4931d" stroke-width="1.5" />
+          <path d="M42 27 L31 48 L39 45 L45 29 Z" fill="#e5a92b" />
+          <path d="M48 27 L59 48 L51 45 L45 29 Z" fill="#e5a92b" />
+          <circle cx="45" cy="25" r="6" fill="#ffd970" stroke="#d4931d" stroke-width="1.5" />
+        </svg>
+      </div>
+
+      <div class="cta-wrap wishes-cta-wrap" id="wishes-cta-wrap">
+        <button class="gold-cta" id="btn-to-promises" type="button">
+          <span>My promise to you</span>
+          <span class="cta-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 5: WHAT I PROMISE YOU IN 2027 -->
+    <section id="scene-promises" class="scene scene-promises" aria-label="Promises for 2027">
+      <h2 class="section-heading">
+        <span>What I promise you</span>
+        <span class="gold-italic section-sub-italic">in 2027</span>
+      </h2>
+
+      <div class="promise-stage">
+        <!-- Popper tube intro -->
+        <div class="promise-popper" id="promise-popper">
+          <svg viewBox="0 0 64 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="28" width="28" height="82" rx="4" fill="#5d3299" stroke="#f5c249" stroke-width="2" />
+            <path d="M18 46 L46 32 M18 66 L46 52 M18 86 L46 72 M18 106 L46 92" stroke="#f5c249" stroke-width="5" />
+            <ellipse cx="32" cy="28" rx="14" ry="5" fill="#ffd972" />
+            <path d="M32 110 C32 122, 26 128, 34 134" stroke="#f5c249" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Cream Promise Card -->
+        <button class="promise-card" id="promise-card" type="button" aria-label="Read next promise">
+          <span class="promise-card-heart" aria-hidden="true">💛</span>
+          <span class="promise-card-text" id="promise-card-text">i will be here!</span>
+          <span class="promise-dots" aria-hidden="true">
+            <span class="p-dot active"></span>
+            <span class="p-dot"></span>
+            <span class="p-dot"></span>
+          </span>
+        </button>
+        <p class="tap-hint" id="promise-tap-hint">Tap the card to read each promise</p>
+      </div>
+
+      <div class="cta-wrap promises-cta-wrap" id="promises-cta-wrap">
+        <button class="gold-cta" id="btn-to-toast" type="button">
+          <span>My toast to you</span>
+          <span class="cta-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 6: BATOORA & CHANA MASALA -->
+    <section id="scene-toast" class="scene scene-toast" aria-label="Batoora and Chana Masala">
+      <div class="toast-grid">
+        <div class="toast-copy">
+          <h2 class="toast-heading">
+            <span>lets get batoora</span>
+            <span class="gold-italic toast-name" id="toast-name">and chana masala</span>
+          </h2>
+        </div>
+
+        <div class="glasses-stage" id="glasses-stage">
+          <div class="food-photo-frame">
+            <img src="assets/bhatura.jpg" alt="Batoora and chana masala" />
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-wrap toast-cta-wrap" id="toast-cta-wrap">
+        <button class="gold-cta" id="btn-to-manifest" type="button">
+          <span>What I'm manifesting</span>
+          <span class="cta-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 7: MANIFESTING MEMORIES NOTE -->
+    <section id="scene-manifest" class="scene scene-manifest" aria-label="Manifesting Memories">
+      <div class="manifest-header">
+        <p class="manifest-eyebrow">WHAT I'M MANIFESTING</p>
+        <h2 class="manifest-heading">
+          More of these, <span class="gold-italic">in 2027</span>
+        </h2>
+      </div>
+
+      <div class="manifest-note-card" id="manifest-note-card">
+        <p class="manifest-note-text" id="manifest-note-text">
+          ente phone poyathkond otta photo ila ithu idan, pinne instagram ilu ninn eduka enn vecha athu public akkane pole avule soo i skipped that part, you know all the good memories ig
+        </p>
+      </div>
+
+      <div class="cta-wrap manifest-cta-wrap" id="manifest-cta-wrap">
+        <button class="gold-cta" id="btn-to-finale" type="button">
+          <span>REWIND IT ALL AND START YOUR YEAR</span>
+          <span class="cta-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 8: FINALE -->
+    <section id="scene-finale" class="scene scene-finale" aria-label="2027 Finale">
+      <div class="finale-wrap">
+        <div class="finale-prelude" id="finale-prelude">
+          <p class="prelude-line" id="pl-1">Every wish,</p>
+          <p class="prelude-line" id="pl-2">every promise,</p>
+          <p class="prelude-line" id="pl-3">every dream,</p>
+          <p class="prelude-line" id="pl-4">every moment...</p>
+        </div>
+
+        <div class="finale-main" id="finale-main">
+          <h2 class="finale-title">Happy new Year again!</h2>
+          <p class="finale-wish-time gold-italic">May the wishes hit right : 11.11 ✨</p>
+
+          <div class="secret-box" id="secret-box">
+            <span class="secret-badge">✦ Special Message</span>
+            <p class="secret-prompt" id="secret-prompt">
+              one more thing that you should forget immediately after i say so, here we go...
+            </p>
+            <button class="secret-tap-btn" id="btn-tap-secret" type="button">
+              <span>tap to hear it</span>
+              <span aria-hidden="true">✨</span>
+            </button>
+            <p class="secret-reveal gold-italic" id="secret-reveal" hidden>
+              Off all the people in this world i would like to choose you!
+            </p>
+          </div>
+
+          <p class="finale-sign gold-italic" id="finale-sign">— Rahul</p>
+
+          <button class="watch-again-btn" id="btn-watch-again" type="button">
+            <span aria-hidden="true">↻</span> Watch again
+          </button>
+
+          <button class="collection-pill" id="btn-open-personalize" type="button" hidden>
+            <span class="pill-thumbs" aria-hidden="true">
+              <img src="assets/memory1.jpg" alt="" />
+              <img src="assets/memory2.jpg" alt="" />
+              <img src="assets/memory3.jpg" alt="" />
+            </span>
+            <span class="pill-copy">
+              <strong>Personalize Card</strong>
+              <small>Edit names &amp; photos</small>
+            </span>
+            <span class="pill-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Personalization Modal (hidden unless triggered) -->
+  <div class="modal-backdrop" id="personalize-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Personalize Your 2027 Card</h3>
+        <button class="modal-close" id="btn-close-modal" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="personalize-form" class="modal-form">
+        <div class="form-row">
+          <label>
+            <span>Recipient Name</span>
+            <input type="text" id="input-to" value="Navya" maxlength="28" required />
+          </label>
+          <label>
+            <span>Your Name</span>
+            <input type="text" id="input-from" value="Rahul" maxlength="28" required />
+          </label>
+        </div>
+        <label>
+          <span>Personal Note</span>
+          <textarea id="input-note" rows="4" required>Appo valare nanni undddee, hope you had fun and be strong ass hell !</textarea>
+        </label>
+        <label>
+          <span>Three Promises (one per line)</span>
+          <textarea id="input-promises" rows="3" required>i will be here!
+I will be here ,hihihi, 😊
+Better give me some appointments as well dude, I kinda miss you!</textarea>
+        </label>
+        <div class="form-row photos-row">
+          <label>
+            <span>Memory 1</span>
+            <input type="file" id="input-photo-1" accept="image/*" />
+          </label>
+          <label>
+            <span>Memory 2</span>
+            <input type="file" id="input-photo-2" accept="image/*" />
+          </label>
+          <label>
+            <span>Memory 3</span>
+            <input type="file" id="input-photo-3" accept="image/*" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="btn-reset-defaults">Reset to Original</button>
+          <button type="submit" class="gold-cta modal-save-btn">
+            <span>Apply &amp; Replay</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
