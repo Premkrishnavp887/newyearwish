@@ -2,7 +2,7 @@
   "use strict";
 
   const DEFAULT_DATA = {
-    to: "Narayani",
+    to: "Dumb!!",
     from: "Prem",
     note: "Appo valare nanni undddee, hope you had fun and be strong ass hell !",
     ps: "P.S. I sent three more wishes up with it, just for you.",
@@ -29,6 +29,9 @@
       const saved = localStorage.getItem("ny2027_card_data");
       if (saved) {
         const parsed = JSON.parse(saved);
+        if (parsed.to === "Narayani" || parsed.to === "Navya") {
+          parsed.to = DEFAULT_DATA.to;
+        }
         if (typeof parsed.note === "string" && parsed.note.includes("thank you for making 2026 so happy")) {
           parsed.note = DEFAULT_DATA.note;
         }
