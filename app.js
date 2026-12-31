@@ -2,8 +2,8 @@
   "use strict";
 
   const DEFAULT_DATA = {
-    to: "Navya",
-    from: "Rahul",
+    to: "Narayani",
+    from: "Prem",
     note: "Appo valare nanni undddee, hope you had fun and be strong ass hell !",
     ps: "P.S. I sent three more wishes up with it, just for you.",
     wishes: [
