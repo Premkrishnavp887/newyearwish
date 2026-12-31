@@ -4,7 +4,12 @@
   const DEFAULT_DATA = {
     to: "Dumb!!",
     from: "Prem",
-    note: "Appo valare nanni undddee, hope you had fun and be strong ass hell !",
+    note:
+      "Appo valare nanni undddee, hope you had fun in 2026 and be strong as hell. 2027 inte plans oke athupole thanne nadakatei,\n" +
+      "pinne enthenkilum undekil parayaaa!\n" +
+      "Never QUIT GYM !! okayy 😁\n" +
+      "I should have prepped a good letter, but raw feels good in here!\n" +
+      "athukond agane potttee",
     ps: "P.S. I sent three more wishes up with it, just for you.",
     wishes: [
       "Blessed with peace and love",
@@ -32,7 +37,11 @@
         if (parsed.to === "Narayani" || parsed.to === "Navya") {
           parsed.to = DEFAULT_DATA.to;
         }
-        if (typeof parsed.note === "string" && parsed.note.includes("thank you for making 2026 so happy")) {
+        if (
+          typeof parsed.note === "string" &&
+          (parsed.note.includes("thank you for making 2026 so happy") ||
+            parsed.note.includes("be strong ass hell"))
+        ) {
           parsed.note = DEFAULT_DATA.note;
         }
         if (
