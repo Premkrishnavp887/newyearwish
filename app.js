@@ -18,7 +18,7 @@
     ],
     promises: [
       "i will be here!",
-      "I will be here ,hihihi, 😊",
+      "I will be here ,hihihi, 😁😁😁",
       "Better give me some appointments as well dude, I kinda miss you!",
     ],
     photos: [
